@@ -1,0 +1,13 @@
+{
+  "name": "adversarial-review",
+  "description": "Adversarial architecture, security and reliability review for any codebase. Traces cross-component attack paths that checklist audits miss, verifies every finding against the code, and writes an evidence-backed report.",
+  "version": "1.0.0",
+  "author": {
+    "name": "yobotn",
+    "url": "https://github.com/yobotn"
+  },
+  "homepage": "https://github.com/yobotn/adversarial-review",
+  "repository": "https://github.com/yobotn/adversarial-review",
+  "license": "MIT",
+  "keywords": ["security", "security-review", "architecture", "threat-modeling", "red-team", "code-review", "audit", "claude-code"]
+}

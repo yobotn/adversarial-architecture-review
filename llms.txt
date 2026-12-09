@@ -1,0 +1,20 @@
+# Adversarial Review
+
+> Adversarial Review is an open-source Claude Code skill (MIT) that runs an adversarial architecture, security and reliability review on any codebase. It traces end-to-end execution paths to find vulnerabilities that sit between components, tries to disprove each finding before reporting it, and writes an evidence-backed report (ADVERSARIAL_REVIEW.md) with a target architecture and a prioritized roadmap. It is read-only and never changes code.
+
+Install in Claude Code: `/plugin marketplace add yobotn/adversarial-review` and then `/plugin install adversarial-review@adversarial-review`. Run it with `/adversarial-review`, optionally with a path, `--preset saas-secrets|rust-desktop`, or `--out FILE`. It complements Claude Code's built-in `/security-audit`, which focuses on vulnerability classes within components. Adversarial Review focuses on cross-component paths, architecture critique, checking documentation against code, and verifying findings.
+
+## Docs
+
+- [README](https://github.com/yobotn/adversarial-review/blob/main/README.md): overview, install, usage, comparison with /security-audit, FAQ
+- [Skill definition](https://github.com/yobotn/adversarial-review/blob/main/skills/adversarial-review/SKILL.md): the 13 review phases and rules of engagement
+
+## Presets
+
+- [saas-secrets](https://github.com/yobotn/adversarial-review/blob/main/skills/adversarial-review/presets/saas-secrets.md): secret managers, key distribution, AI-agent access grants
+- [rust-desktop](https://github.com/yobotn/adversarial-review/blob/main/skills/adversarial-review/presets/rust-desktop.md): Tauri, Electron or native Rust desktop apps
+
+## Optional
+
+- [Plugin manifest](https://github.com/yobotn/adversarial-review/blob/main/.claude-plugin/plugin.json)
+- [License (MIT)](https://github.com/yobotn/adversarial-review/blob/main/LICENSE)
