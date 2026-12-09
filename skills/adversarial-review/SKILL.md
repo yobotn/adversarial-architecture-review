@@ -193,7 +193,7 @@ Write the report to the output file with these sections:
 
 Finish with a direct answer to this question: *If you owned the technical direction of this product for the next five years, what would you change today, what would you absolutely keep, and what would you refuse to build?*
 
-In your final chat message, give the report path, the number of findings at each severity, and the three most important findings in one line each.
+In your final chat message, give the report path, the number of findings at each severity, and the three most important findings in one line each. Warn the user that the report describes exploitable weaknesses and should not be committed to a public repository. If the file isn't covered by `.gitignore`, say so, but don't edit `.gitignore` yourself.
 
 ## Rules of engagement
 

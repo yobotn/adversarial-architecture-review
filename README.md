@@ -70,8 +70,6 @@ cp -r adversarial-review/skills/adversarial-review ~/.claude/skills/
 /adversarial-review --out docs/review-2026-12.md # choose where the report is written
 ```
 
-> Claude Code namespaces plugin skills, so after a plugin install the full command is `/adversarial-review:adversarial-review`. Typing `/adversarial` in the command menu finds it. After a manual install it's just `/adversarial-review`.
-
 The skill only reads. It changes no code, and the only file it writes is the report (`ADVERSARIAL_REVIEW.md` by default). Claude never starts it on its own; you have to type the command, because a full review takes a while and uses a lot of tokens.
 
 ## What it checks
@@ -105,19 +103,15 @@ Presets add questions to the main review; they don't replace it. You can add you
 
 ## Compared with `/security-audit`
 
-Use both. They answer different questions.
+Use both. Claude Code's built-in `/security-audit` is a general security review. Adversarial Review adds work that isn't the focus of a security review:
 
-| | `/security-audit` (built-in) | `/adversarial-review` |
-|---|---|---|
-| Main question | "What known vulnerability classes are in this code?" | "Should this design survive, and where do its parts break each other?" |
-| Unit of analysis | Components and vulnerability categories | End-to-end execution paths across components |
-| Architecture critique | Limited | Central: abstractions, coupling, simpler alternatives |
-| Documentation vs code | Not its focus | Every important claim checked |
-| Finding verification | Varies | Required, labeled Verified, Confirmed by reading, or Plausible |
-| Output | Security findings | Full report, target architecture and prioritized roadmap |
-| Cost | Lower | Higher, so it runs only when you ask |
+- **End-to-end path tracing.** It follows one action through every entry point (API, CLI, webhook, job, import) and compares the checks on each path.
+- **Architecture critique.** It questions the abstractions, the coupling, whether boundaries exist in code or only on paper, and whether a simpler design would do the same job.
+- **Documentation vs code.** It checks every important documented claim against the implementation.
+- **Mandatory falsification.** Before reporting a finding, it tries to disprove it, and it labels each finding Verified, Confirmed by reading, or Plausible.
+- **A plan, not just a list.** You get a target architecture, a top 10 of weaknesses, and a roadmap from "fix immediately" to "not worth implementing".
 
-When `/security-audit` is available, Adversarial Review may use it as a baseline, then goes on to the cross-component and architecture work.
+When `/security-audit` is available, Adversarial Review may run it first as a baseline. This review costs more, so it only runs when you ask for it.
 
 ## FAQ
 
