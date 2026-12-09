@@ -1,0 +1,19 @@
+# Adversarial Architecture Review (AER)
+
+> AER is a free, open-source (MIT) Claude Code plugin that runs an adversarial architecture, security and reliability review on any codebase. After discovering the stack, it writes a brief specific to the project (crown jewels, trust boundaries, riskiest flows, lenses switched on by evidence, product-specific questions) and confirms it with the user. It then traces each risky flow end to end across components, tries to disprove every finding, and writes an evidence-backed report (AER_REPORT.md) with a target architecture and a prioritized roadmap. It is read-only and never changes code.
+
+Install inside Claude Code with `/plugin marketplace add yobotn/adversarial-architecture-review`, then `/plugin install aer@adversarial-architecture-review`. Run it with `/aer`, optionally with a path or a focus in words, `--yes` to skip the brief checkpoint, or `--out FILE`. It complements Claude Code's built-in `/security-audit` and may run it first as a baseline.
+
+## Docs
+
+- [Landing page](https://yobotn.github.io/adversarial-architecture-review/): overview, how it works, lenses, FAQ
+- [Landing page as Markdown](https://yobotn.github.io/adversarial-architecture-review/index.md): the same content in Markdown
+- [Full skill text](https://yobotn.github.io/adversarial-architecture-review/llms-full.txt): the complete review instructions AER gives Claude
+- [README](https://github.com/yobotn/adversarial-architecture-review/blob/main/README.md): install, usage and repository layout
+- [Skill source](https://github.com/yobotn/adversarial-architecture-review/blob/main/skills/aer/SKILL.md): the SKILL.md file
+
+## Optional
+
+- [Source repository](https://github.com/yobotn/adversarial-architecture-review)
+- [Security policy](https://github.com/yobotn/adversarial-architecture-review/blob/main/SECURITY.md)
+- [License (MIT)](https://github.com/yobotn/adversarial-architecture-review/blob/main/LICENSE)

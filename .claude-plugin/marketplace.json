@@ -1,16 +1,16 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "adversarial-review",
+  "name": "adversarial-architecture-review",
   "owner": {
     "name": "yobotn",
     "url": "https://github.com/yobotn"
   },
-  "description": "Install the Adversarial Review skill for Claude Code.",
+  "description": "Adversarial Architecture Review (AER) for Claude Code.",
   "plugins": [
     {
-      "name": "adversarial-review",
+      "name": "aer",
       "source": "./",
-      "description": "Adversarial architecture, security and reliability review for any codebase, with evidence for every finding.",
+      "description": "Adversarial Architecture Review: an adversarial architecture, security and reliability review for any codebase, with evidence for every finding.",
       "license": "MIT",
       "keywords": ["security", "architecture", "threat-modeling", "red-team", "audit"]
     }

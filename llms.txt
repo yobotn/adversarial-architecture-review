@@ -1,20 +1,19 @@
-# Adversarial Review
+# Adversarial Architecture Review (AER)
 
-> Adversarial Review is an open-source Claude Code skill (MIT) that runs an adversarial architecture, security and reliability review on any codebase. It traces end-to-end execution paths to find vulnerabilities that sit between components, tries to disprove each finding before reporting it, and writes an evidence-backed report (ADVERSARIAL_REVIEW.md) with a target architecture and a prioritized roadmap. It is read-only and never changes code.
+> AER is a free, open-source (MIT) Claude Code plugin that runs an adversarial architecture, security and reliability review on any codebase. After discovering the stack, it writes a brief specific to the project (crown jewels, trust boundaries, riskiest flows, lenses switched on by evidence, product-specific questions) and confirms it with the user. It then traces each risky flow end to end across components, tries to disprove every finding, and writes an evidence-backed report (AER_REPORT.md) with a target architecture and a prioritized roadmap. It is read-only and never changes code.
 
-Install in Claude Code: `/plugin marketplace add yobotn/adversarial-review` and then `/plugin install adversarial-review@adversarial-review`. Run it with `/adversarial-review`, optionally with a path, `--preset saas-secrets|rust-desktop`, or `--out FILE`. It complements Claude Code's built-in `/security-audit`, which focuses on vulnerability classes within components. Adversarial Review focuses on cross-component paths, architecture critique, checking documentation against code, and verifying findings.
+Install inside Claude Code with `/plugin marketplace add yobotn/adversarial-architecture-review`, then `/plugin install aer@adversarial-architecture-review`. Run it with `/aer`, optionally with a path or a focus in words, `--yes` to skip the brief checkpoint, or `--out FILE`. It complements Claude Code's built-in `/security-audit` and may run it first as a baseline.
 
 ## Docs
 
-- [README](https://github.com/yobotn/adversarial-review/blob/main/README.md): overview, install, usage, comparison with /security-audit, FAQ
-- [Skill definition](https://github.com/yobotn/adversarial-review/blob/main/skills/adversarial-review/SKILL.md): the 13 review phases and rules of engagement
-
-## Presets
-
-- [saas-secrets](https://github.com/yobotn/adversarial-review/blob/main/skills/adversarial-review/presets/saas-secrets.md): secret managers, key distribution, AI-agent access grants
-- [rust-desktop](https://github.com/yobotn/adversarial-review/blob/main/skills/adversarial-review/presets/rust-desktop.md): Tauri, Electron or native Rust desktop apps
+- [Landing page](https://yobotn.github.io/adversarial-architecture-review/): overview, how it works, lenses, FAQ
+- [Landing page as Markdown](https://yobotn.github.io/adversarial-architecture-review/index.md): the same content in Markdown
+- [Full skill text](https://yobotn.github.io/adversarial-architecture-review/llms-full.txt): the complete review instructions AER gives Claude
+- [README](https://github.com/yobotn/adversarial-architecture-review/blob/main/README.md): install, usage and repository layout
+- [Skill source](https://github.com/yobotn/adversarial-architecture-review/blob/main/skills/aer/SKILL.md): the SKILL.md file
 
 ## Optional
 
-- [Plugin manifest](https://github.com/yobotn/adversarial-review/blob/main/.claude-plugin/plugin.json)
-- [License (MIT)](https://github.com/yobotn/adversarial-review/blob/main/LICENSE)
+- [Source repository](https://github.com/yobotn/adversarial-architecture-review)
+- [Security policy](https://github.com/yobotn/adversarial-architecture-review/blob/main/SECURITY.md)
+- [License (MIT)](https://github.com/yobotn/adversarial-architecture-review/blob/main/LICENSE)

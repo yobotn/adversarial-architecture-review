@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adversarial Architecture Review (AER): adversarial code review for Claude Code</title>
+<meta name="description" content="AER is a free, open-source Claude Code plugin that runs an adversarial architecture, security and reliability review on any codebase. It writes a brief specific to your project, traces cross-component attack paths and verifies every finding against the code.">
+<meta name="keywords" content="adversarial code review, architecture review, security review, threat modeling, red team, Claude Code plugin, Claude Code skill, cross-component vulnerabilities, technical due diligence">
+<meta name="author" content="yobotn">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://yobotn.github.io/adversarial-architecture-review/">
+<link rel="alternate" type="text/markdown" href="https://yobotn.github.io/adversarial-architecture-review/index.md" title="Markdown version">
+<link rel="alternate" type="text/plain" href="https://yobotn.github.io/adversarial-architecture-review/llms.txt" title="llms.txt">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d1117">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adversarial Architecture Review">
+<meta property="og:title" content="Adversarial Architecture Review (AER) for Claude Code">
+<meta property="og:description" content="Find the bugs that live between components. An adversarial architecture, security and reliability review for any codebase, with evidence for every finding.">
+<meta property="og:url" content="https://yobotn.github.io/adversarial-architecture-review/">
+<meta property="og:image" content="https://yobotn.github.io/adversarial-architecture-review/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Adversarial Architecture Review: find the bugs that live between components">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adversarial Architecture Review (AER) for Claude Code">
+<meta name="twitter:description" content="Find the bugs that live between components. Free, open-source Claude Code plugin.">
+<meta name="twitter:image" content="https://yobotn.github.io/adversarial-architecture-review/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://yobotn.github.io/adversarial-architecture-review/#website",
+      "url": "https://yobotn.github.io/adversarial-architecture-review/",
+      "name": "Adversarial Architecture Review",
+      "alternateName": "AER",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://yobotn.github.io/adversarial-architecture-review/#author" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://yobotn.github.io/adversarial-architecture-review/#author",
+      "name": "yobotn",
+      "url": "https://github.com/yobotn",
+      "sameAs": ["https://github.com/yobotn"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://yobotn.github.io/adversarial-architecture-review/#software",
+      "name": "Adversarial Architecture Review (AER)",
+      "alternateName": "aer",
+      "description": "A Claude Code plugin that runs an adversarial architecture, security and reliability review on any codebase. It writes a project-specific brief, traces cross-component attack paths, tries to disprove every finding and writes an evidence-backed report with a prioritized roadmap. Read-only: it never changes code.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Security review",
+      "operatingSystem": "Windows, macOS, Linux",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://yobotn.github.io/adversarial-architecture-review/",
+      "downloadUrl": "https://github.com/yobotn/adversarial-architecture-review",
+      "codeRepository": "https://github.com/yobotn/adversarial-architecture-review",
+      "softwareRequirements": "Claude Code",
+      "author": { "@id": "https://yobotn.github.io/adversarial-architecture-review/#author" }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to run an adversarial architecture review with Claude Code",
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Add the marketplace", "text": "In Claude Code, run: /plugin marketplace add yobotn/adversarial-architecture-review" },
+        { "@type": "HowToStep", "position": 2, "name": "Install the plugin", "text": "Run: /plugin install aer@adversarial-architecture-review" },
+        { "@type": "HowToStep", "position": 3, "name": "Run the review", "text": "Open your project in Claude Code and run /aer. Confirm or adjust the project brief when asked. The report is written to AER_REPORT.md." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is an adversarial architecture review?", "acceptedAnswer": { "@type": "Answer", "text": "An adversarial architecture review assumes a system is flawed and tries to show how. A conventional review confirms that code meets a standard. An adversarial review tries to break the system's assumptions, usually by tracing how an attacker or a failure moves across component boundaries." } },
+        { "@type": "Question", "name": "How is AER different from Claude Code's /security-audit?", "acceptedAnswer": { "@type": "Answer", "text": "Use both. /security-audit is a general security review. AER adds a brief written for your project, end-to-end tracing of risky flows across every entry point, critique of the architecture, checks of documentation against code, required verification of every finding, and a target architecture with a roadmap. AER may run /security-audit first as a baseline." } },
+        { "@type": "Question", "name": "Does AER modify my code?", "acceptedAnswer": { "@type": "Answer", "text": "No. AER is read-only. The only file it writes is the report, AER_REPORT.md by default." } },
+        { "@type": "Question", "name": "Which languages and frameworks does AER support?", "acceptedAnswer": { "@type": "Answer", "text": "Any. AER finds the stack first and adapts. Built-in lenses for secrets and crypto, AI agents, multi-tenant SaaS, identity, payments, desktop apps, CLIs, integrations, unsafe or native code, and infrastructure as code switch on only when it finds evidence of them in the code." } },
+        { "@type": "Question", "name": "Can AER produce false positives?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, like any reviewer. AER tries to disprove each finding before reporting it and labels every finding Verified, Confirmed by reading, or Plausible but unverified." } },
+        { "@type": "Question", "name": "Is AER a replacement for a penetration test?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is a strong first pass that finds design-level issues early and cheaply. Systems that handle money, health data or other people's secrets still need a human review." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3; --muted: #8b949e;
+    --a1: #ff4d4d; --a2: #ff9f43; --ok: #3fb950;
+    --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  a { color: #ff9b7a; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--a2); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  header.nav .brand { display: flex; gap: 10px; align-items: center; color: var(--text); text-decoration: none; font-weight: 700; }
+  header.nav nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  header.nav nav a:hover { color: var(--text); }
+  .hero { padding: 72px 24px 56px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center;
+          background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+          background-size: 40px 40px; }
+  .eyebrow { color: #ff7b5a; font-weight: 600; letter-spacing: .18em; font-size: 13px; text-transform: uppercase; margin: 0 0 14px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.04; margin: 0 0 18px; letter-spacing: -.02em; text-wrap: balance; }
+  h1 span { background: linear-gradient(90deg, var(--a1), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { color: var(--muted); font-size: 20px; max-width: 34em; margin: 0 0 28px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .btn.primary { background: linear-gradient(90deg, var(--a1), var(--a2)); color: #1a0f0a; border: 0; }
+  .graph { width: 100%; height: auto; }
+  section { padding: 56px 0; border-top: 1px solid #21262d; }
+  h2 { font-size: 32px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 46em; }
+  pre { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; overflow-x: auto; font: 15px/1.7 var(--mono); }
+  pre .c { color: var(--muted); }
+  .codebox { position: relative; }
+  .copy { position: absolute; top: 10px; right: 10px; font: 13px var(--mono); background: #21262d; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; display: none; }
+  .js .copy { display: block; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h3 { margin: 10px 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .icon { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: #2a1215; border: 1px solid #5a2a24; }
+  .icon svg { width: 20px; height: 20px; stroke: #ff8a65; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+  ol.steps li::before { content: counter(s); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--panel); border: 1px solid var(--line); color: #ff9b7a; }
+  ol.steps b { display: block; }
+  ol.steps span { color: var(--muted); font-size: 15.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details p { color: var(--muted); margin: 0 0 14px; }
+  .note { border-left: 3px solid var(--a2); padding: 4px 0 4px 16px; color: var(--muted); }
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid #21262d; }
+  footer a { color: var(--muted); }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .grid3, .grid2 { grid-template-columns: 1fr; }
+    header.nav nav a:not(:last-child) { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .attack { stroke-dasharray: 10 8; animation: dash 1.2s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -18; } }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="./" aria-label="Adversarial Architecture Review home">
+      <img src="favicon.svg" width="30" height="30" alt=""> AER
+    </a>
+    <nav aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#lenses">Lenses</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/yobotn/adversarial-architecture-review">GitHub</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">AER · Claude Code plugin · Free &amp; open source</p>
+      <h1>Adversarial Architecture Review. <span>Find the bugs that live between components.</span></h1>
+      <p class="lede">AER is a <a href="https://docs.claude.com/en/docs/claude-code">Claude Code</a> plugin that reviews any codebase the way an outside due-diligence team would. It writes a brief for your product, traces risky flows across every entry point, tries to disprove each finding, and gives you an evidence-backed report with a roadmap. It never changes your code.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Install in 30 seconds</a>
+        <a class="btn" href="https://github.com/yobotn/adversarial-architecture-review">View on GitHub</a>
+      </div>
+    </div>
+    <svg class="graph" viewBox="0 0 400 300" role="img" aria-labelledby="gt">
+      <title id="gt">Diagram: five components; an attack path crosses four of them and reaches a vulnerable one</title>
+      <g stroke="#30363d" stroke-width="2" fill="none">
+        <path d="M60 60 L200 120 L350 60"/><path d="M200 120 L170 240 L330 230"/>
+      </g>
+      <path class="attack" d="M60 60 L90 170 L170 240 L330 230" fill="none" stroke="#ff6b4a" stroke-width="4"/>
+      <g fill="#161b22" stroke="#30363d" stroke-width="2">
+        <circle cx="60" cy="60" r="20"/><circle cx="200" cy="120" r="20"/><circle cx="350" cy="60" r="20"/>
+        <circle cx="90" cy="170" r="20"/><circle cx="170" cy="240" r="20"/>
+      </g>
+      <circle cx="330" cy="230" r="27" fill="#2a1215" stroke="#ff9f43" stroke-width="4"/>
+      <path d="M330 216 V232 M330 241 V243" stroke="#ff6b5a" stroke-width="4" stroke-linecap="round"/>
+      <g font-size="12" fill="#8b949e" font-family="ui-monospace, Consolas, monospace">
+        <text x="30" y="30">webhook</text><text x="178" y="92">api</text><text x="325" y="30">ui</text>
+        <text x="20" y="205">job</text><text x="140" y="285">import</text><text x="290" y="285">admin path</text>
+      </g>
+    </svg>
+  </div>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>Why checklist audits miss the worst bugs</h2>
+      <p class="sub">Security scanners and checklist reviews look at one component and one vulnerability class at a time. In real systems, the serious bugs often sit between components.</p>
+      <div class="grid2">
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 12h6m4 0h6M10 8l-2 4 2 4m4-8 2 4-2 4"/></svg></div><h3>Validated here, skipped there</h3><p>The API route checks the input. The CLI, webhook or background job that does the same thing doesn't.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></div><h3>Scoped once, trusted everywhere</h3><p>A token or grant is scoped carefully where it's issued, and every other component treats it as fully trusted.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><h3>Side doors around the trust model</h3><p>Recovery, export, guest or "claim this project" flows quietly get around the encryption or permission model.</p></div>
+        <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg></div><h3>Safe alone, unsafe together</h3><p>Invite plus role change, restore plus rotate: two operations that are each correct combine into a privilege escalation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How AER works</h2>
+      <p class="sub">A generic review prompt finds fewer bugs than one written for your product. AER writes that product-specific prompt itself, checks it with you, and then follows it.</p>
+      <ol class="steps">
+        <li><div><b>Discover</b><span>Finds your stack, components, data stores, auth model and CI/CD, and checks your documentation against the code.</span></div></li>
+        <li><div><b>Write a project brief</b><span>Lists the crown jewels, trust boundaries, the 5–8 riskiest flows, active lenses, and 10–20 questions only your product raises.</span></div></li>
+        <li><div><b>Confirm with you</b><span>One checkpoint: adjust the focus, add known concerns, or skip areas. Pass <code>--yes</code> to run hands-off.</span></div></li>
+        <li><div><b>Trace and attack</b><span>Follows each risky flow end to end through every entry point, and covers the threat model, data lifecycle, reliability and supply chain.</span></div></li>
+        <li><div><b>Try to disprove every finding</b><span>Looks for guards elsewhere before reporting, and labels each finding Verified, Confirmed by reading, or Plausible.</span></div></li>
+        <li><div><b>Report</b><span>Executive verdict, findings with <code>path:line</code> evidence, a top 10 of weaknesses, a target architecture with diagrams, and a roadmap.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <p class="sub">Requires <a href="https://docs.claude.com/en/docs/claude-code">Claude Code</a>. Run these two commands inside Claude Code:</p>
+      <div class="codebox">
+<pre><code>/plugin marketplace add yobotn/adversarial-architecture-review
+/plugin install aer@adversarial-architecture-review</code></pre>
+        <button class="copy" type="button" data-copy="/plugin marketplace add yobotn/adversarial-architecture-review&#10;/plugin install aer@adversarial-architecture-review">Copy</button>
+      </div>
+      <h2 style="margin-top:40px">Use</h2>
+      <p class="sub">Open your project in Claude Code and run:</p>
+<pre><code>/aer                        <span class="c"># review the whole repository</span>
+/aer src/auth               <span class="c"># start with one area; still maps its connections</span>
+/aer "billing webhooks"     <span class="c"># focus on a concern, in words</span>
+/aer --yes                  <span class="c"># skip the brief checkpoint (CI, headless)</span>
+/aer --out reviews/2026.md  <span class="c"># choose where the report is written</span></code></pre>
+      <p class="note">The report describes weaknesses that can be exploited. Keep <code>AER_REPORT.md</code> out of public repositories.</p>
+    </div>
+  </section>
+
+  <section id="lenses">
+    <div class="wrap">
+      <h2>Lenses, switched on by evidence</h2>
+      <p class="sub">You don't pick presets. AER turns on a lens only when it finds that lens's triggers in your code, and lists the evidence in the brief. If your project has a risk none of these cover, AER writes its own lens.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Lens</th><th>Triggered by</th><th>What it adds</th></tr></thead>
+          <tbody>
+            <tr><td>Secrets &amp; crypto</td><td>Crypto libraries, KMS, "vault", "zero-knowledge"</td><td>Where plaintext exists, who holds keys, whether recovery and sharing paths reach plaintext, what revocation actually invalidates</td></tr>
+            <tr><td>AI agents &amp; tools</td><td>LLM SDKs, MCP, tool calling, agent grants</td><td>Prompt injection that reaches tools, agents reading injected secrets, permissions tied to a process or task</td></tr>
+            <tr><td>Multi-tenant</td><td><code>tenant_id</code> / <code>org_id</code>, row-level security</td><td>Tenant scoping on every path, including jobs, exports, search, caches and admin tools</td></tr>
+            <tr><td>Identity &amp; sessions</td><td>OAuth/OIDC, SSO, magic links, API keys</td><td>Account linking, token audience, invitation races, revocation</td></tr>
+            <tr><td>Money &amp; quotas</td><td>Payment SDKs, ledgers, credits</td><td>Webhook idempotency, balance races, prices trusted from the client</td></tr>
+            <tr><td>Desktop &amp; local</td><td>Tauri, Electron, localhost servers, updaters</td><td>IPC exposure, WebView policy, deep links, DNS rebinding, update signing</td></tr>
+            <tr><td>CLI &amp; dev tooling</td><td><code>bin</code> entries, process spawning</td><td>Running in an untrusted repository, environment inheritance, secrets in arguments</td></tr>
+            <tr><td>Inbound integrations</td><td>Webhooks, URLs from users, file imports</td><td>Signature checks, SSRF, parsers for imported files, replay</td></tr>
+            <tr><td>Native &amp; unsafe</td><td><code>unsafe</code>, FFI, C/C++, <code>build.rs</code></td><td>The invariant behind each <code>unsafe</code> block, panics across FFI, allocations sized by untrusted input</td></tr>
+            <tr><td>Infra as code</td><td>Terraform, Kubernetes, Dockerfiles, CI workflows</td><td>IAM that is too broad, secrets in images, CI that runs pull-request code with secrets</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <h2>AER and <code>/security-audit</code>: use both</h2>
+      <p class="sub">Claude Code's built-in <code>/security-audit</code> is a general security review. AER may run it first as a baseline, then adds:</p>
+      <div class="grid3">
+        <div class="card"><h3>A brief for your product</h3><p>Questions that only make sense for what you built, confirmed with you before the expensive part.</p></div>
+        <div class="card"><h3>End-to-end path tracing</h3><p>One action followed through UI, API, CLI, webhook, job, import and admin paths, comparing the checks on each.</p></div>
+        <div class="card"><h3>Architecture critique</h3><p>Whether the abstractions fit, whether the boundaries exist in code, and whether a simpler design would do the same job.</p></div>
+        <div class="card"><h3>Docs vs code</h3><p>Every important documented claim is checked against the implementation.</p></div>
+        <div class="card"><h3>Required verification</h3><p>Each finding is challenged before it's reported, and labeled with how it was verified.</p></div>
+        <div class="card"><h3>A plan, not just a list</h3><p>A target architecture and a roadmap from "fix immediately" to "not worth implementing".</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <details><summary>What is an adversarial architecture review?</summary><p>An adversarial architecture review assumes a system is flawed and tries to show how. A conventional review confirms that code meets a standard. An adversarial review tries to break the system's assumptions, usually by tracing how an attacker or a failure moves across component boundaries.</p></details>
+      <details><summary>How is AER different from Claude Code's /security-audit?</summary><p>Use both. <code>/security-audit</code> is a general security review. AER adds a brief written for your project, end-to-end tracing of risky flows, architecture critique, checks of documentation against code, required verification of every finding, and a target architecture with a roadmap.</p></details>
+      <details><summary>Does AER modify my code?</summary><p>No. AER is read-only. The only file it writes is the report, <code>AER_REPORT.md</code> by default.</p></details>
+      <details><summary>Which languages and frameworks does AER support?</summary><p>Any. AER finds your stack first and adapts, and lenses switch on only when it finds evidence for them in your code.</p></details>
+      <details><summary>Can AER produce false positives?</summary><p>Yes, like any reviewer. AER tries to disprove each finding before reporting it and labels every finding Verified, Confirmed by reading, or Plausible but unverified. Treat anything marked Plausible as a lead to check.</p></details>
+      <details><summary>How long does a review take, and what does it cost?</summary><p>It depends on the size of the repository. A full review reads a lot of code and uses a lot of tokens, which is why AER only runs when you type <code>/aer</code>. To keep it smaller, start with one directory or concern.</p></details>
+      <details><summary>Does AER send my code anywhere?</summary><p>It runs inside your own Claude Code session, under your normal Claude Code data settings. AER tells Claude not to send repository content to outside services and not to contact production systems.</p></details>
+      <details><summary>Is AER a replacement for a penetration test?</summary><p>No. It's a strong first pass that finds design-level issues early and cheaply. Systems that handle money, health data or other people's secrets still need a human review.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Adversarial Architecture Review (AER) · MIT License · by <a href="https://github.com/yobotn">yobotn</a> ·
+    <a href="https://github.com/yobotn/adversarial-architecture-review">Source</a> ·
+    <a href="https://github.com/yobotn/adversarial-architecture-review/blob/main/SECURITY.md">Security</a> ·
+    <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="index.md">Markdown</a>
+    <p>AER is an independent open-source project and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        b.textContent = 'Copied';
+        setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
