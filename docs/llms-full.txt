@@ -26,7 +26,7 @@ Checklist audits look at one component and one vulnerability class at a time. Th
 
 A generic review prompt finds fewer of these bugs than one written for the specific product. AER closes that gap by writing that specific prompt itself. After discovery, you write a **project brief**, and everything after it follows the brief.
 
-If a `security-audit` or `security-review` skill is available, you may run it for a baseline in Phase 4. Treat its output as input to check, not as the end of the review. Do not repeat its findings unless you have new evidence or a new attack path.
+Find and use the security tools, scanners and project-specific skills that are available. If a `security-audit` or `security-review` skill is available, you may run it for a baseline in Phase 4. Treat its output as input to check, not as the end of the review. Do not repeat its findings unless you have new evidence or a new attack path.
 
 ---
 
@@ -224,3 +224,5 @@ In your final chat message, give:
 - Don't give generic best-practice advice. Every recommendation must point to something in this codebase.
 - On a large repository, work in a systematic order. Parallel subagents are fine when each one has a narrow scope, such as one riskiest flow or one lens. Verify their findings yourself before you report them.
 - Don't run destructive commands, contact production systems, or send repository content to outside services.
+
+**Remember: your job is not to make the existing architecture look better. Your job is to find out whether it deserves to survive.**

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "aer",
+      "type": "skill-md",
+      "description": "Adversarial Architecture Review (AER). Runs an adversarial architecture, security and reliability review of a whole codebase. It discovers the stack, writes a brief specific to the project, traces cross-component attack paths, tries to disprove every finding, and writes AER_REPORT.md. Use only when the user explicitly asks for an adversarial review, a due-diligence review, or a red-team style architecture and security assessment.",
+      "url": "https://yobotn.github.io/adversarial-architecture-review/.well-known/agent-skills/aer/SKILL.md",
+      "digest": "sha256:4e3c8019132cd7e320b459d8e719fd5453485c249b1d5dac0785b35e9ab66aaa"
+    }
+  ]
+}
