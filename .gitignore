@@ -1,0 +1,5 @@
+# AER reports describe exploitable weaknesses; never commit them.
+AER_REPORT.md
+evals/results/
+evals/results-*.log
+node_modules/

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem in AER itself
+    url: https://github.com/yobotn/adversarial-architecture-review/security/advisories/new
+    about: Report privately. Please don't open a public issue.

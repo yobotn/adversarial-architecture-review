@@ -1,0 +1,30 @@
+name: Missed bug
+description: AER missed a bug you found another way
+labels: [missed-bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Describe the bug class, not your code. **Never paste private code, secrets or unfixed vulnerabilities.**"
+  - type: textarea
+    id: class
+    attributes:
+      label: Bug class
+      description: What went wrong, in general terms, and which components it crossed.
+      placeholder: "The webhook handler skipped the tenant check that the API route enforced."
+    validations: { required: true }
+  - type: textarea
+    id: stack
+    attributes:
+      label: Stack
+      description: Languages, frameworks and the kind of product.
+    validations: { required: true }
+  - type: textarea
+    id: aer
+    attributes:
+      label: What AER reported instead
+      description: Was the area in the brief? Was a lens switched on? Did the Coverage section mention it?
+  - type: textarea
+    id: question
+    attributes:
+      label: The question that would have caught it
+      description: One sharp question we could add to a phase or a lens.

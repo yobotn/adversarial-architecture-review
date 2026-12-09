@@ -1,0 +1,25 @@
+name: New lens
+description: Propose a lens for a kind of system AER doesn't cover well
+labels: [lens]
+body:
+  - type: input
+    id: name
+    attributes: { label: Lens name, placeholder: "Mobile apps" }
+    validations: { required: true }
+  - type: textarea
+    id: triggers
+    attributes:
+      label: Triggers
+      description: Evidence in a repository that should switch the lens on (dependencies, files, schema patterns).
+    validations: { required: true }
+  - type: textarea
+    id: questions
+    attributes:
+      label: Extra questions
+      description: What the lens asks that the 13 phases don't already ask.
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Real finding (anonymized)
+      description: A bug this lens would have caught. Describe the class only.

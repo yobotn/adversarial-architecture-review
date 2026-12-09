@@ -76,13 +76,13 @@ A lens is a set of extra questions for a kind of system. Switch on a lens only w
 
 | Lens | Triggers | Extra questions |
 |---|---|---|
-| **Secrets & crypto** | Crypto libraries, KMS, key files, the words "encrypt", "vault", "zero-knowledge" | Where does plaintext exist, even briefly? Who holds which key? Do recovery, sharing, export or integration paths reach plaintext or keys? What does revocation actually invalidate, and do cached copies survive it? Label each protection: cryptographic, server-side authorization, client-side, operational, best-effort, or assumption. |
+| **Secrets & crypto** | Crypto libraries, KMS, key files, the words "encrypt", "vault", "zero-knowledge" | Where does plaintext exist, even briefly? Who holds which key? Do recovery, sharing, export or integration paths reach plaintext or keys? Can a malicious or compromised server substitute public keys (is there key verification or key transparency)? Who may perform initial key enrollment? What does revocation actually invalidate, does it trigger key rotation, and do cached copies survive? Label each protection: cryptographic, server-side authorization, client-side, operational, best-effort, or assumption. |
 | **AI agents & tools** | LLM SDKs, MCP servers or clients, tool or function calling, agent grants | Can text an agent reads (repo files, web pages, tickets) make it call tools? Can an agent with a shell read the injected environment, `/proc/*/environ`, or child process environments? Is output masking treated as a security control? Can permission be tied to a process, session, machine or task instead of an identity? |
 | **Multi-tenant** | `tenant_id`, `org_id` or `workspace_id` columns, row-level security, subdomains per customer | Is tenant scoping enforced on every query path, including jobs, exports, search, caches, webhooks and admin tools? Can an object ID from one tenant be used in another? |
 | **Identity & sessions** | OAuth/OIDC, SSO, magic links, API keys, invitations | Account linking and takeover, token audience and scope, invitation and role-change races, session revocation, and keys that never expire. |
 | **Money & quotas** | Payment SDKs, ledgers, credits, usage metering | Idempotency of webhooks and retries, races on balances, client-trusted prices, refund and chargeback paths. |
 | **Desktop & local** | Tauri, Electron, native GUI toolkits, localhost servers, deep links, auto-updaters | Which IPC commands can each window or origin call? WebView navigation and CSP, custom protocols and deep links, localhost authentication and DNS rebinding, updater signatures and downgrades, devtools left on in release builds. |
-| **CLI & dev tooling** | A `bin` entry, process spawning, reading config from the working directory | Does running it in an untrusted repository execute that repository's code or config? Environment inheritance by child processes, secrets in arguments or shell history, release and install integrity. |
+| **CLI & dev tooling** | A `bin` entry, process spawning, reading config from the working directory | Does running it in an untrusted repository execute or trust that repository's code, config or tokens (including files that came bundled with a download or clone)? Environment inheritance by child processes, secrets in arguments or shell history, release and install integrity. |
 | **Inbound integrations** | Webhooks, URLs supplied by users, file imports, OAuth callbacks | Signature checks on every webhook, SSRF from user URLs, parsers for imported files, replay. |
 | **Native & unsafe** | `unsafe` blocks, FFI, C or C++, `build.rs`, native addons | The invariant behind each `unsafe` block or FFI boundary, panics across FFI, unbounded allocations sized by untrusted input, integer casts. |
 | **Infra as code** | Terraform, Kubernetes manifests, Dockerfiles, CI workflows with secrets | IAM that is too broad, secrets baked into images or logs, CI triggers that run untrusted pull-request code with secrets, public buckets. |
@@ -93,7 +93,7 @@ If the project has a risk none of these cover, write your own lens in the brief,
 
 Assess security independently. Scanners and checklists are where you start, not where you stop. Cover whatever applies to this stack:
 
-authentication and session handling · authorization, access control and privilege escalation · input validation and output encoding · injection (SQL, command, template, path, header) · SSRF · deserialization · cryptographic implementation and key management · secrets in code, config, logs or history · filesystem and network exposure · race conditions and TOCTOU · resource exhaustion · insecure defaults · logging and telemetry leaks · data deletion and retention · update and release integrity.
+authentication and session handling · authorization, access control and privilege escalation · input validation and output encoding · injection (SQL, command, template, path, header) · SSRF · deserialization · cryptographic implementation and key management · secrets in code, config, logs or history · filesystem and network exposure · race conditions and TOCTOU · resource exhaustion and rate-limit keys that are easy to rotate (for example per-IPv6-address limits) · insecure defaults · logging and telemetry leaks · data deletion and retention · update and release integrity.
 
 Encryption alone does not make something secure. Always ask who holds the keys and when plaintext exists.
 
@@ -109,7 +109,7 @@ For each important or sensitive kind of data, trace:
 6. Which components and identities can read it.
 7. Whether it is logged, echoed, put in a URL, in a process argument or in an environment variable, or shown in an error.
 8. How long it is kept.
-9. How it is deleted, and whether every copy is deleted.
+9. How it is deleted, whether every copy is deleted, and whether deleting one user's account destroys data that others still depend on.
 10. What happens to it during failure, crash, retry and recovery.
 
 ## Phase 6: Threat model
@@ -135,6 +135,7 @@ Take each riskiest flow from the brief and **trace it end to end**, through ever
 - Tokens, grants or scopes checked in one place and fully trusted everywhere else.
 - Two operations that are safe alone but unsafe together: claim and share, invite and role change, restore and rotate.
 - Race conditions between a check and its use.
+- "First write establishes trust": who may create the first owner, admin, key or config, and can an attacker get there first?
 - Background processes, child processes or integrations that inherit credentials or permissions they shouldn't have.
 - Recovery, backup, export, migration or guest flows that sidestep the main trust model.
 - Update, deployment or plugin mechanisms that undermine integrity.
@@ -147,7 +148,7 @@ Look at concurrency, deadlocks, leaks, database consistency, interrupted operati
 
 ## Phase 9: Dependencies and supply chain
 
-Review direct and transitive dependencies: known vulnerabilities (run the ecosystem's audit tool if one is available), abandoned or unnecessary packages, dangerous capabilities, build-time code execution, pinning and integrity, reproducibility, update mechanisms and release signing. Report only risks that apply to this project.
+Review direct and transitive dependencies: known vulnerabilities (run the ecosystem's audit tool if one is available), abandoned or unnecessary packages, dangerous capabilities, build-time code execution, pinning and integrity, reproducibility, update mechanisms, release signing, and whether code can reach production without passing CI. Report only risks that apply to this project.
 
 ## Phase 10: Challenge the assumptions
 

@@ -12,6 +12,11 @@ Install inside Claude Code with `/plugin marketplace add yobotn/adversarial-arch
 - [README](https://github.com/yobotn/adversarial-architecture-review/blob/main/README.md): install, usage and repository layout
 - [Skill source](https://github.com/yobotn/adversarial-architecture-review/blob/main/skills/aer/SKILL.md): the SKILL.md file
 
+## Examples
+
+- [Example report](https://github.com/yobotn/adversarial-architecture-review/blob/main/examples/ledgerly-report.md): an unedited /aer run on a synthetic multi-tenant API
+- [Eval answer key](https://github.com/yobotn/adversarial-architecture-review/blob/main/evals/ANSWERS.md): planted bugs and how the benchmark scores them
+
 ## Trust
 
 - [About](https://yobotn.github.io/adversarial-architecture-review/about.md): who maintains AER, why it exists, contact

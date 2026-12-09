@@ -1,0 +1,11 @@
+name: Problem with AER
+description: The skill misbehaved (crashed, changed code, ignored arguments, bad report format)
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "Include the command you ran, e.g. /aer --yes src/" }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Claude Code version, placeholder: "claude --version" }

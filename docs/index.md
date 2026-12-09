@@ -80,6 +80,16 @@ AER only reads. It changes no code, and the only file it writes is the report (`
 > [!WARNING]
 > The report describes weaknesses that can be exploited. Keep `AER_REPORT.md` out of public repositories.
 
+## See a real report
+
+**[examples/ledgerly-report.md](https://github.com/yobotn/adversarial-architecture-review/blob/main/examples/ledgerly-report.md)** is an unedited `/aer --yes` run on a small synthetic multi-tenant API. It shows:
+
+- the project brief,
+- the lenses AER switched on, with evidence,
+- a Critical cross-component finding: a CSV import that writes into any tenant,
+- four README claims the code doesn't back up,
+- the roadmap and the coverage section.
+
 ## How it works
 
 | # | Phase | What it does |
@@ -127,6 +137,18 @@ Claude Code's built-in `/security-audit` is a general security review. AER may r
 - **Docs vs code.** Every important documented claim is checked against the implementation.
 - **Required verification.** Each finding is challenged before it's reported, and labeled with how it was verified.
 - **A plan, not just a list.** A target architecture and a roadmap from "fix immediately" to "not worth implementing".
+
+## Benchmark (honest status)
+
+`evals/` contains a [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) suite: a fixture app with three planted cross-component bugs, one decoy that looks broken but is guarded elsewhere, and one false claim in its documentation. The answer key is in [`evals/ANSWERS.md`](https://github.com/yobotn/adversarial-architecture-review/blob/main/evals/ANSWERS.md). Identical graders score three approaches:
+
+| Approach | Score (3 runs each) | Avg. time | Avg. cost |
+|---|---|---|---|
+| `/aer --yes` | 100% | 238 s | $0.77 |
+| Plain "review this codebase" request | 100% | 156 s | $0.49 |
+| `/security-audit` | 100% | 109 s | $0.36 |
+
+All three found everything, so **this fixture is too easy to separate them**. It shows that AER works end to end and never changes code. It doesn't show that AER finds more. AER costs about twice as much, because it writes a brief, a threat model, a target architecture and a roadmap. Whether that depth finds more bugs on real codebases is exactly what harder fixtures need to measure. If you have a bug class that AER or the others miss, [contribute a fixture](https://github.com/yobotn/adversarial-architecture-review/blob/main/CONTRIBUTING.md).
 
 ## FAQ
 
@@ -177,7 +199,10 @@ No. It's a strong first pass that finds design-level issues early and cheaply. S
 ```text
 .claude-plugin/        plugin.json and marketplace.json
 skills/aer/SKILL.md    the skill: 13 phases, brief, lenses, rules of engagement
-docs/                  landing page (GitHub Pages), llms.txt, llms-full.txt, sitemap, robots.txt
+examples/              unedited example report on a synthetic app
+evals/                 claude plugin eval suite: fixture, answer key, 3 cases
+scripts/               sync.mjs (regenerate site copies), check.mjs (CI), build-evals.mjs
+docs/                  landing page (GitHub Pages), llms.txt, llms-full.txt, agent-skills index
 assets/                banner and logo
 ```
 
