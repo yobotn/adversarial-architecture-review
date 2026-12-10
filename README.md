@@ -153,6 +153,13 @@ Claude Code's built-in `/security-audit` is a general security review. AER may r
 
 **What this shows:** on small synthetic apps, every approach finds every planted flaw, and AER costs about twice as much. **These benchmarks do not show that AER finds more.** Ten files with the promises spelled out in a README are too easy. The flaws that motivated AER turned up in a real, much larger codebase, where the design flaw is spread across many files and the promises are scattered across docs. A benchmark that separates these approaches needs realistic size and noise. That's open work, and [contributions are welcome](CONTRIBUTING.md).
 
+**One real-world test.** On a real private codebase (about 1,000 files), we ran an untuned AER (without any questions added after the fact) and a fresh `/security-audit` on the same commit:
+
+- AER found a High-severity trust-design flaw. Every route checked authorization correctly, but allowed actors could still get key material they shouldn't have. The audit didn't flag it and listed the key design as a strength.
+- The audit found several route- and environment-level issues that AER's report didn't contain.
+
+That's one case, not a benchmark. It suggests the two are **complementary**: `/security-audit` is stronger on code paths, and AER is stronger on trust design. It doesn't show that AER is better overall.
+
 What AER does add, and these benchmarks don't score, is the report: a brief, a promise and actor analysis, a threat model, a target architecture and a roadmap. See [the example](examples/ledgerly-report.md) and judge for yourself whether that's worth twice the tokens.
 
 ## FAQ
