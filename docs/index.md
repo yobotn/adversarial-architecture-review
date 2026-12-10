@@ -30,6 +30,9 @@ canonical: https://yobotn.github.io/adversarial-architecture-review/
   <a href="#faq">FAQ</a>
 </p>
 
+> [!IMPORTANT]
+> **Experimental, version 0.1.0. Published for testing.** AER has been run on a handful of codebases only. On small synthetic apps it found the same bugs as a plain review and as `/security-audit` (see [Benchmark](#benchmark-honest-status)). Use it alongside other reviews, never as proof that something is secure. Results, misses and false positives are very welcome in [issues](https://github.com/yobotn/adversarial-architecture-review/issues).
+
 ---
 
 ## Why this exists

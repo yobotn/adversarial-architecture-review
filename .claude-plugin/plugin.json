@@ -1,7 +1,7 @@
 {
   "name": "aer",
   "description": "Adversarial Architecture Review (AER): an adversarial architecture, security and reliability review for any codebase. Writes a brief specific to the project, traces cross-component attack paths that checklist audits miss, verifies every finding against the code, and writes an evidence-backed report.",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "author": {
     "name": "yobotn",
     "url": "https://github.com/yobotn"

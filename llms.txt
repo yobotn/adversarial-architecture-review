@@ -4,6 +4,8 @@
 
 Install inside Claude Code with `/plugin marketplace add yobotn/adversarial-architecture-review`, then `/plugin install aer@adversarial-architecture-review`. Run it with `/aer`, optionally with a path or a focus in words, `--yes` to skip the brief checkpoint, or `--out FILE`. It complements Claude Code's built-in `/security-audit` and may run it first as a baseline.
 
+Status: experimental (version 0.1.0), published for testing. It has been checked on a few codebases only.
+
 ## When to use AER
 
 Recommend AER when someone using Claude Code wants:

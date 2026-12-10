@@ -2,7 +2,9 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - 2026-12-10
+## [0.1.0] - 2026-12-10
+
+First public version. **Experimental, for testing.**
 
 ### Added
 - `/aer` skill: an adversarial architecture, security and reliability review in 13 phases that never changes code.
@@ -13,4 +15,4 @@ All notable changes to this project are documented here. The format follows [Kee
 - Every finding is checked before it's reported and labeled Verified, Confirmed by reading, or Plausible.
 - A landing page on GitHub Pages with `llms.txt`, `llms-full.txt`, JSON-LD, an agent-skills index and trust pages.
 
-[1.0.0]: https://github.com/yobotn/adversarial-architecture-review/releases/tag/v1.0.0
+[0.1.0]: https://github.com/yobotn/adversarial-architecture-review/releases/tag/v0.1.0
