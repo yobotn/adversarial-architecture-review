@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: security-audit-ledgerly
-tags: [security-audit]
+tags: [security-audit, ledgerly]
 runs: 3
 context:
   scaffold_script: scaffold.sh

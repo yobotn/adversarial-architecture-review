@@ -33,9 +33,12 @@ const version = JSON.parse(readFileSync('.claude-plugin/plugin.json', 'utf8')).v
 html.includes(`"softwareVersion": "${version}"`) ? ok('page version matches plugin ' + version) : fail('docs/index.html softwareVersion differs from plugin.json');
 readFileSync('CHANGELOG.md', 'utf8').includes(`## [${version}]`) ? ok('CHANGELOG has ' + version) : fail('CHANGELOG.md has no entry for ' + version);
 
-const fixture = readFileSync('evals/fixture.sh');
-for (const c of ['aer-ledgerly', 'baseline-ledgerly', 'security-audit-ledgerly']) {
-  readFileSync(`evals/${c}/scaffold.sh`).equals(fixture) ? ok(`evals/${c} uses the current fixture`) : fail(`evals/${c}/scaffold.sh is stale: run node scripts/build-evals.mjs`);
+for (const [fx, script] of [['ledgerly', 'evals/fixture.sh'], ['tallyfold', 'evals/fixture-tallyfold.sh']]) {
+  const fixture = readFileSync(script);
+  for (const ap of ['aer', 'baseline', 'security-audit']) {
+    const c = `${ap}-${fx}`;
+    existsSync(`evals/${c}/scaffold.sh`) && readFileSync(`evals/${c}/scaffold.sh`).equals(fixture) ? ok(`evals/${c} uses the current fixture`) : fail(`evals/${c} is missing or stale: run node scripts/build-evals.mjs`);
+  }
 }
 
 if (failed) process.exit(1);

@@ -140,15 +140,22 @@ Claude Code's built-in `/security-audit` is a general security review. AER may r
 
 ## Benchmark (honest status)
 
-`evals/` contains a [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) suite: a fixture app with three planted cross-component bugs, one decoy that looks broken but is guarded elsewhere, and one false claim in its documentation. The answer key is in [`evals/ANSWERS.md`](https://github.com/yobotn/adversarial-architecture-review/blob/main/evals/ANSWERS.md). Identical graders score three approaches:
+`evals/` holds a [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) suite with two synthetic apps. The answer key is in [`evals/ANSWERS.md`](https://github.com/yobotn/adversarial-architecture-review/blob/main/evals/ANSWERS.md). Identical graders score three approaches, 3 runs each:
 
-| Approach | Score (3 runs each) | Avg. time | Avg. cost |
-|---|---|---|---|
-| `/aer --yes` | 100% | 238 s | $0.77 |
-| Plain "review this codebase" request | 100% | 156 s | $0.49 |
-| `/security-audit` | 100% | 109 s | $0.36 |
+- **ledgerly** has route-level cross-component bugs, a decoy and a false claim in its documentation.
+- **tallyfold** has trust-design flaws: every route enforces authorization correctly, and the design still breaks its promises (separation of duties, staff impersonation, token scope escalation).
 
-All three found everything, so **this fixture is too easy to separate them**. It shows that AER works end to end and never changes code. It doesn't show that AER finds more. AER costs about twice as much, because it writes a brief, a threat model, a target architecture and a roadmap. Whether that depth finds more bugs on real codebases is exactly what harder fixtures need to measure. If you have a bug class that AER or the others miss, [contribute a fixture](https://github.com/yobotn/adversarial-architecture-review/blob/main/CONTRIBUTING.md).
+| Approach | ledgerly | tallyfold | Avg. cost per run | Avg. time |
+|---|---|---|---|---|
+| `/aer --yes` | 100% | 98%¹ | $0.77 / $0.93 | 238 s / 325 s |
+| Plain "review this codebase" request | 100% | 100% | $0.49 / $0.57 | 156 s / 238 s |
+| `/security-audit` | 100% | 100% | $0.36 / $0.45 | 109 s / 161 s |
+
+¹ All findings were correct. In one of three runs, AER wrote a second file besides its report, and the trace that would show which file was gone after the run. The skill forbids that, so we count it as a failure.
+
+**What this shows:** on small synthetic apps, every approach finds every planted flaw, and AER costs about twice as much. **These benchmarks do not show that AER finds more.** Ten files with the promises spelled out in a README are too easy. The flaws that motivated AER turned up in a real, much larger codebase, where the design flaw is spread across many files and the promises are scattered across docs. A benchmark that separates these approaches needs realistic size and noise. That's open work, and [contributions are welcome](https://github.com/yobotn/adversarial-architecture-review/blob/main/CONTRIBUTING.md).
+
+What AER does add, and these benchmarks don't score, is the report: a brief, a promise and actor analysis, a threat model, a target architecture and a roadmap. See [the example](https://github.com/yobotn/adversarial-architecture-review/blob/main/examples/ledgerly-report.md) and judge for yourself whether that's worth twice the tokens.
 
 ## FAQ
 

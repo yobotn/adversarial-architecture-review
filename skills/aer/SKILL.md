@@ -58,13 +58,15 @@ An intentional product decision is not an architectural mistake. Judge a decisio
 
 Write a brief of no more than one page. It should read like a review prompt written by someone who knows this product well:
 
-1. **What it is.** One paragraph on the product, its users and the promises it makes about security or reliability (for example "zero-knowledge", "offline-first" or "tenant-isolated").
-2. **Crown jewels.** The 3–6 assets whose compromise or loss would hurt most.
-3. **Trust boundaries.** Where trust changes: browser ↔ server, CLI ↔ API, tenant ↔ tenant, app ↔ plugin, human ↔ agent, and so on.
-4. **Riskiest flows.** The 5–8 workflows most likely to hide cross-component bugs. Name the files where each one starts. Onboarding, sharing, recovery, import or export, integrations and anything with a "guest", "claim", "invite" or "token" step usually belong here.
-5. **Active lenses.** Lenses from the table below whose triggers you found, each with the evidence (file or dependency). A lens with no evidence stays off.
-6. **Product-specific questions.** 10–20 sharp questions that only make sense for this product. Example: "Can the one-time handoff link be read by anyone who sees the URL before the recipient opens it?" Not: "Is input validated?"
-7. **Out of scope.** Anything you will not cover, and why.
+1. **What it is.** One paragraph on the product and its users.
+2. **Promises.** Every security or reliability promise the product makes, in the docs, the UI or the marketing ("zero-knowledge", "end-to-end encrypted", "tenant-isolated", "two-person approval", "staff can't see your data"). Label how each one is supposed to be enforced: **cryptographic guarantee** · **server-side authorization** · **client-side safeguard** · **operational safeguard** · **best-effort** · **assumption nobody enforces**. A promise worded as a guarantee but enforced by something weaker is already a finding.
+3. **Crown jewels.** The 3–6 assets whose compromise or loss would hurt most.
+4. **Trust boundaries.** Where trust changes: browser ↔ server, CLI ↔ API, tenant ↔ tenant, app ↔ plugin, human ↔ agent, and so on.
+5. **Actors with partial power.** A table of everyone who holds *some* legitimate power: the server or database operator, the vendor's own staff and support tools, each kind of token and its holders (including AI agents, CI and integrations), members, admins, invitees, guests, removed members, compromised dependencies. For each actor, answer: **using only actions that pass authorization, what is the most this actor can achieve?** Compare that with what the promises allow. This catches the flaws that per-route reviews miss, because in those flaws every check passes and the design itself grants too much.
+6. **Riskiest flows.** The 5–8 workflows most likely to hide cross-component bugs. Name the files where each one starts. Onboarding, sharing, recovery, import or export, integrations and anything with a "guest", "claim", "invite" or "token" step usually belong here.
+7. **Active lenses.** Lenses from the table below whose triggers you found, each with the evidence (file or dependency). A lens with no evidence stays off.
+8. **Product-specific questions.** 10–20 sharp questions that only make sense for this product. Example: "Can the one-time handoff link be read by anyone who sees the URL before the recipient opens it?" Not: "Is input validated?"
+9. **Out of scope.** Anything you will not cover, and why.
 
 **Checkpoint.** If you are running interactively and `--yes` was not given, show the brief and ask the user once whether to adjust it: add focus areas, remove some, or add concerns they already know about. Use a structured question tool if one is available. Apply their answer, then continue. Don't ask again after this. If you are running non-interactively, continue straight on.
 
@@ -128,7 +130,9 @@ Mark each scenario as realistic or theoretical, and state your trust assumptions
 
 ## Phase 7: Cross-component vulnerabilities (highest priority)
 
-Take each riskiest flow from the brief and **trace it end to end**, through every entry point that reaches it: UI, API, CLI, webhook, job, import and admin. Look for:
+**Correct authorization on every route does not prove a correct trust design.** First, take each actor from the brief and chain the actions it is *allowed* to take: create, invite, mint, enroll, approve, impersonate, rotate, restore. Look for a sequence that breaks a promise without failing a single check. Examples: one admin creates a second admin and approves their own request; a scoped token mints a broader token; whoever performs the first enrollment controls everything after it; a support tool acts as the customer.
+
+Then take each riskiest flow from the brief and **trace it end to end**, through every entry point that reaches it: UI, API, CLI, webhook, job, import and admin. Look for:
 
 - Input validated in one path and not in a parallel path.
 - A frontend that assumes the backend enforces a permission the backend enforces inconsistently.

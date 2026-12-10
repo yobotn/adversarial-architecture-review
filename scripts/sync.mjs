@@ -28,6 +28,13 @@ const body = text.replace(/^---\n[\s\S]*?\n---\n+/, '').replace(/^# .*\n/, '## S
 writeFileSync('docs/llms-full.txt',
   `# Adversarial Architecture Review (AER): full skill text\n\n> The complete instructions the /aer command gives Claude Code. Source: ${REPO}/blob/main/skills/aer/SKILL.md\n\n${body}`);
 
-// 3. Root llms.txt mirrors the site's.
+// 3. docs/index.md: the README with absolute links, served as the page's Markdown twin.
+const readme = readFileSync('README.md', 'utf8')
+  .replace('src="assets/banner.svg"', `src="https://raw.githubusercontent.com/yobotn/adversarial-architecture-review/main/assets/banner.svg"`)
+  .replace(/href="LICENSE"/g, `href="${REPO}/blob/main/LICENSE"`)
+  .replace(/\]\((LICENSE|CONTRIBUTING\.md|examples\/[^)]+|evals\/[^)]+)\)/g, (m, p) => `](${REPO}/blob/main/${p})`);
+writeFileSync('docs/index.md', `---\ntitle: Adversarial Architecture Review (AER)\ncanonical: ${SITE}/\n---\n\n${readme}`);
+
+// 4. Root llms.txt mirrors the site's.
 writeFileSync('llms.txt', readFileSync('docs/llms.txt'));
 console.log('synced');
